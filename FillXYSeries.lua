@@ -13,7 +13,7 @@ Setup script:
 my_series = {
     series = ScatterXY.new("my_series"),
     fmt_y = "/my_series/value%d",
-    map = function (x, y) return 1200 + x * 0.5, y end
+    map = function (x, y, x0, y0) return (x - x0) * 0.1, y end
 }
 
 Update script:
@@ -28,6 +28,10 @@ function FillXYSeries( tbl, timestamp )
   
   --- Append points to new_series
   index = 0
+  
+  x0 = nil;
+  y0 = nil;
+  
   while(true) do
 
     x = index;
@@ -38,12 +42,16 @@ function FillXYSeries( tbl, timestamp )
       x = series_x:atTime(timestamp)
     end
     
+    if x0 == nil then x0 = x end
+    
     series_y = TimeseriesView.find( string.format(tbl.fmt_y, index) )
     if series_y == nil then break end 
     y = series_y:atTime(timestamp)
     
+    if y0 == nil then y0 = y end
+    
     if tbl.map ~= nil then
-        x,y = tbl.map(x, y);
+        x,y = tbl.map(x, y, x0, y0)
     end
     tbl.series:push_back(x,y)
     index = index+1
