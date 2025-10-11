@@ -32,8 +32,7 @@ function FillXYSeries( tbl, timestamp )
   x0 = nil;
   y0 = nil;
   
-  while(true) do
-
+  while(tbl.max_idx == nil or index < tbl.max_idx) do
     x = index;
     -- if not nil, get the X coordinate from a series
     if tbl.fmt_x ~= nil then
